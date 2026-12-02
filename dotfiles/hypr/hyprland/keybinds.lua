@@ -120,15 +120,7 @@ hl.bind(MOD .. " + SHIFT + E", hl.dsp.exec_cmd(apps.email), { description = "Ema
 hl.bind(MOD .. " + SHIFT + M", term(apps.spotify), { description = "Spotify" })
 
 -- Window Management
-local function is_wow(w)
-	return w and (w.class:lower() == "wow.exe" or w.title == "World of Warcraft")
-end
-
-hl.bind(MOD .. " + W", function()
-	if not is_wow(hl.get_active_window()) then
-		hl.dispatch(hl.dsp.window.close())
-	end
-end, { description = "Close focused window (not in WoW)" })
+hl.bind(MOD .. " + W", hl.dsp.window.close(), { description = "Close focused window" })
 
 hl.bind(MOD .. " + T", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
 

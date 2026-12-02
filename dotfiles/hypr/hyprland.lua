@@ -3,6 +3,7 @@ require("hyprland.base")
 require("hyprland.input")
 require("hyprland.animations")
 require("hyprland.keybinds")
+require("hyprland.gamemode")
 require("hyprland.rules")
 require("hyprland.cursor")
 
