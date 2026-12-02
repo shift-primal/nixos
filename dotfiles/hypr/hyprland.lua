@@ -1,11 +1,14 @@
+local gamemode = require("hyprland.gamemode")
+
 require("hyprland.autostart")
 require("hyprland.base")
 require("hyprland.input")
 require("hyprland.animations")
 require("hyprland.keybinds")
-require("hyprland.gamemode")
 require("hyprland.rules")
 require("hyprland.cursor")
+
+gamemode.setup()
 
 local vars = require("hyprland.vars")
 -- Per-machine overrides, loaded last so they win: hyprland/hosts/<hostname>.lua,
