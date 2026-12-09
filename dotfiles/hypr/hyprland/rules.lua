@@ -31,6 +31,13 @@ hl.window_rule({
 -- JetBrains welcome screen
 hl.window_rule({ match = { class = "^(jetbrains-.*)$", title = "^(Welcome to JetBrains.*)$" }, float = true })
 
+-- LYNX: float everything except the main window (titles change after opening)
+hl.window_rule({
+	match = { class = "^(LYNX)$", initial_title = "negative:^(LYNX.*)$" },
+	float = true,
+	center = true,
+})
+
 -- Picture in picture
 hl.window_rule({
 	match = { tag = "picture-in-picture" },

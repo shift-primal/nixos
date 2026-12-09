@@ -31,13 +31,18 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        fluxer = {
+            url = "github:Hy4ri/fluxer-flake";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         llm-agents = {
             url = "github:numtide/llm-agents.nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
         artcraft = {
-            url = "github:ipeglin/artcraft-nix";
+            url = "github:Devitek/artcraft-nixos";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };

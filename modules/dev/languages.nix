@@ -4,6 +4,8 @@
         {
             hm = {
                 home.packages = with pkgs; [
+                    openjdk11
+
                     python3
                     uv
                     ruff
