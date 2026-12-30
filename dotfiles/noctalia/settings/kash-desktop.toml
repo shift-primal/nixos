@@ -61,7 +61,7 @@ widget_spacing = 16
     enabled = true
     fill = "surface_container"
     id = "g3"
-    members = [ "recorder", "clipboard", "gamaraan/mx-control:mx" ]
+    members = [ "recorder", "clipboard", "gamaraan/mx-control:mx", "bar_2" ]
     opacity = 1.0
     padding = 6.0
 
@@ -275,14 +275,13 @@ background_opacity = 0.99999997764825821
 background_opacity = 0.99999997764825821
 
 [plugin_settings."mindnbytes/nix-status"]
-flake_dir = "/home/kasper/nixos"
+flake_dir = "/home/kasper/NixOS"
 nixos_configuration = "kash-desktop"
 use_themed_logos = true
 
 [plugins]
 enabled = [
     "noctalia/bitwarden",
-    "gamaraan/mx-control",
     "raycursive/github-prs",
     "8bury/mini-docker",
     "cleboost/ssh-launcher",
@@ -293,7 +292,12 @@ enabled = [
     "noctalia/screen_recorder",
     "noctalia/wallhaven",
     "srounce/systemd",
-    "lfdominguez/claude-sessions"
+    "lfdominguez/claude-sessions",
+    "ahmedhossamdev/sticky-notes",
+    "carlocamacho/taildrop",
+    "vn1k/cursor",
+    "vn1k/icons",
+    "avivbintangaringga/nix-monitor"
 ]
 
 [shell]
@@ -391,6 +395,9 @@ directory = "/home/kasper/Pictures/wallpapers"
 
 [widget.bar]
 type = "lfdominguez/claude-sessions:bar"
+
+[widget.bar_2]
+type = "ahmedhossamdev/sticky-notes:bar"
 
 [widget.clock]
 tooltip_format = "{:%a %d. %b - %y}"

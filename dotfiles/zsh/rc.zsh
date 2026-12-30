@@ -1,12 +1,6 @@
 # Sourced at the end of the ~/.config/zsh/.zshrc Home Manager generates (modules/shell/zsh.nix),
 # after Oh My Zsh, plugins, completion and the prompt are set up. Edits apply on the next shell.
 
-# Vite+ shims on PATH plus the `vp` function `vp env use` needs. Runs after compinit so compdef exists.
-vp_env="$HOME/.config/vite-plus/env"
-if [[ -r $vp_env ]]; then
-  source "$vp_env"
-fi
-
 alias nvimcfg='cd ~/.config/nvim && nvim .'
 alias py='python'
 alias ff='fastfetch'
@@ -17,7 +11,7 @@ alias e='(luciole . > /dev/null 2>&1 &)'
 
 
 # dev <project> | dev new <name> <template> | dev init <template> | dev ls | dev
-# Projects live in ~/proj. Templates come from the-nix-way/dev-templates.
+# Projects live in ~/Projects. Templates come from the-nix-way/dev-templates.
 # Inside a git repo the flake files must be git-added, or nix cannot see them.
 dev() {
   local repo=github:the-nix-way/dev-templates
@@ -33,7 +27,7 @@ dev() {
       ;;
     new)
       [[ -n $2 && -n $3 ]] || { echo "usage: dev new <name> <template>" >&2; return 1 }
-      mkdir -p ~/proj/$2 && cd ~/proj/$2 || return
+      mkdir -p ~/Projects/$2 && cd ~/Projects/$2 || return
       git rev-parse --git-dir &>/dev/null || git init -q
       dev init $3
       ;;
@@ -41,12 +35,12 @@ dev() {
       nix flake show --json $repo 2>/dev/null | jq -r '.templates | keys[]' | column
       ;;
     "") nix develop ;;
-    *) cd ~/proj/$1 ;;
+    *) cd ~/Projects/$1 ;;
   esac
 }
 _dev() {
   if (( CURRENT == 2 )); then
-    compadd init new ls ~/proj/*(/:t)
+    compadd init new ls ~/Projects/*(/:t)
   fi
 }
 compdef _dev dev

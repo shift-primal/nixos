@@ -63,7 +63,7 @@ and Neovim sees the same tools. `nix flake update` and a rebuild update them.
   global oxlint and oxfmt configs from `dotfiles/oxc` in, unless the project has its own.
   direnv enters the shell on `cd` (nix-direnv caches it), and its tools come before the global
   ones on PATH. Shortcuts (`dotfiles/zsh/rc.zsh`): `dev new <name> <template>` makes
-  `~/proj/<name>` with a git repo and the shell, `dev <name>` jumps to a project, `dev ls` lists
+  `~/Projects/<name>` with a git repo and the shell, `dev <name>` jumps to a project, `dev ls` lists
   the templates, and plain `dev` runs `nix develop`.
 - A project's JS tools (typescript, oxlint, oxfmt) go in its `package.json` as devDependencies.
 - Python packages go in a uv project (`uv add`), not a global `pip install`.
@@ -76,12 +76,12 @@ and Neovim sees the same tools. `nix flake update` and a rebuild update them.
 
 1. **Install NixOS** from the official ISO in UEFI mode. On a laptop, turn on disk
    encryption: the laptop config refuses autologin without LUKS.
-2. **Get the repo:** `git clone https://github.com/shift-primal/nixos ~/nixos`
+2. **Get the repo:** `git clone https://github.com/shift-primal/nixos ~/NixOS`
    (`nix-shell -p git` if git is missing).
 3. **Add a host folder:**
     ```sh
-    cp -r ~/nixos/modules/hosts/kash-laptop ~/nixos/modules/hosts/<hostname>
-    nixos-generate-config --show-hardware-config > ~/nixos/modules/hosts/<hostname>/_hardware-configuration.nix
+    cp -r ~/NixOS/modules/hosts/kash-laptop ~/NixOS/modules/hosts/<hostname>
+    nixos-generate-config --show-hardware-config > ~/NixOS/modules/hosts/<hostname>/_hardware-configuration.nix
     ```
     - In its `default.nix`, rename `flake.nixosConfigurations.kash-laptop` to the new hostname
       and pick the pieces: the GPU piece (`intel-graphics` or `nvidia`), and `autologin` only
@@ -94,9 +94,9 @@ and Neovim sees the same tools. `nix flake update` and a rebuild update them.
     - Add `dotfiles/hypr/hyprland/hosts/<hostname>.lua` (monitors, input),
       `dotfiles/noctalia/hosts/<hostname>.toml` and `dotfiles/noctalia/settings/<hostname>.toml`.
     - `git add` everything: the flake only sees tracked files.
-4. **Move the installer's config away** so `/etc/nixos` can link to `~/nixos`:
+4. **Move the installer's config away** so `/etc/nixos` can link to `~/NixOS`:
    `sudo mv /etc/nixos /etc/nixos.installer`
-5. **First switch:** `sudo nixos-rebuild switch --flake ~/nixos#<hostname>`. After that, plain
+5. **First switch:** `sudo nixos-rebuild switch --flake ~/NixOS#<hostname>`. After that, plain
    `sudo nixos-rebuild switch` is enough.
 6. **Reboot** and log in to the "Hyprland (uwsm-managed)" session.
 

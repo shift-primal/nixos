@@ -53,7 +53,13 @@
             };
 
             nixpkgs = {
-                config.allowUnfree = true;
+                config = {
+                    allowUnfree = true;
+                    # Temporary workaround for NixOS/nixpkgs#590447; remove once nixpkgs updates rider past 2026.2.4.
+                    permittedInsecurePackages = [
+                        "rider-2026.2.4"
+                    ];
+                };
                 overlays = [
                     inputs.self.overlays.default
                     inputs.luciole.overlays.default

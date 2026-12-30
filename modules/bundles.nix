@@ -15,6 +15,7 @@
             audio
             printing
             peripherals
+            headset
         ];
 
         desktop.imports = [
@@ -57,6 +58,8 @@
             bitwarden
             general-apps
             gaming
+            teamviewer
+            obs
         ];
     };
 }

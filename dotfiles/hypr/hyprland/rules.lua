@@ -31,9 +31,10 @@ hl.window_rule({
 -- JetBrains welcome screen
 hl.window_rule({ match = { class = "^(jetbrains-.*)$", title = "^(Welcome to JetBrains.*)$" }, float = true })
 
--- LYNX: float everything except the main window (titles change after opening)
+-- LYNX: float everything except the main window and menus (titles change after opening).
+-- Menus are titled "menu"; centering them throws them away from the cursor.
 hl.window_rule({
-	match = { class = "^(LYNX)$", initial_title = "negative:^(LYNX.*)$" },
+	match = { class = "^(LYNX)$", initial_title = "negative:^(LYNX.*|menu)$" },
 	float = true,
 	center = true,
 })

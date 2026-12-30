@@ -113,13 +113,13 @@ modules/
 - New machine: copy a folder in `modules/hosts/`, change the hostname in its `default.nix`
   (`flake.nixosConfigurations.<hostname>`) and `_machine.nix`, add it to `vars.hosts`, save its
   generated hardware config as `_hardware-configuration.nix`. First switch:
-  `sudo nixos-rebuild switch --flake ~/nixos#<hostname>` after moving the installer's
+  `sudo nixos-rebuild switch --flake ~/NixOS#<hostname>` after moving the installer's
   `/etc/nixos` away.
 
 ## Rules
 
 1. **One source of truth.** A value used in more than one place lives in `vars.nix` and is read
-   from there. Never hard-code `kasper`, `/home/kasper`, the hostname or `~/nixos`; use
+   from there. Never hard-code `kasper`, `/home/kasper`, the hostname or `~/NixOS`; use
    `vars.user.name`, `vars.user.home`, `config.networking.hostName`, `vars.flakeDir`.
 2. **Dotfiles stay live-editable.** Program configs live in `dotfiles/` and are linked with
    `link`. Edits apply without a rebuild. Do not convert them to Home Manager

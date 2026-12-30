@@ -4,7 +4,8 @@
         {
             hm = {
                 home.packages = with pkgs; [
-                    jetbrains.webstorm
+                    rider
+                    webstorm
                 ];
 
                 xdg.configFile."ideavim".source = link "ideavim";

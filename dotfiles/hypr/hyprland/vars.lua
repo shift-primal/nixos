@@ -1,4 +1,4 @@
--- Values owned by ~/nixos/vars.nix (keyboard, cursor, default apps).
+-- Values owned by ~/NixOS/vars.nix (keyboard, cursor, default apps).
 -- modules/desktop/hyprland.nix generates the file below; edit vars.nix and rebuild to change them.
 local path = os.getenv("HOME") .. "/.config/nixos-vars/vars.lua"
 

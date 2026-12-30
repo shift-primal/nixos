@@ -12,7 +12,7 @@ gamemode.setup()
 
 local vars = require("hyprland.vars")
 -- Per-machine overrides, loaded last so they win: hyprland/hosts/<hostname>.lua,
--- named after the folders in ~/nixos/hosts/.
+-- named after the folders in ~/NixOS/hosts/.
 local host = "hyprland.hosts." .. vars.hostname
 
 if package.searchpath(host, package.path) then

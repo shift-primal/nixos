@@ -9,7 +9,7 @@ rec {
         };
     };
 
-    flakeDir = "${user.home}/nixos";
+    flakeDir = "${user.home}/NixOS";
 
     hosts = [
         "kash-desktop"

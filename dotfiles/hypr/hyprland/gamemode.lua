@@ -9,9 +9,7 @@ local game_classes = {
 
 -- Keys you DON'T want active while a game is focused; everything else stays active.
 local disabled_in_game = {
-	MOD .. " + Q",
 	MOD .. " + W",
-	MOD .. " + Space",
 	-- add any other binds you want passed through to games
 }
 
@@ -93,7 +91,6 @@ local function set_game_mode(on)
 	end
 	active = on
 	hl.dispatch(hl.dsp.submap(on and "game" or "reset"))
-	hl.notification.create({ text = on and "Game mode on" or "Game mode off", timeout = 1500, icon = "ok" })
 end
 
 -- Call once after all your keybinds have been registered.

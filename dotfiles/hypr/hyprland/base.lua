@@ -28,6 +28,17 @@ hl.config({
 			ignore_opacity = false,
 			xray = false,
 		},
+
+		wobble = {
+			enabled = true,
+			mesh = 16,
+			stiffness = 600,
+			damping = 12,
+			mass = 1,
+			intensity = 0.02,
+			value_epsilon = 0.1,
+			velocity_epsilon = 0.2,
+		},
 	},
 
 	animations = {
